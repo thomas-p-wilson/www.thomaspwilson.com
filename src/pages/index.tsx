@@ -6,6 +6,7 @@ import Physical from "./projects/Physical";
 import Gaming from "./projects/Gaming";
 import PiPrecision from "./projects/gaming/PiPrecision";
 import ShapezSpeedrun from "./projects/gaming/ShapezSpeedrun";
+import ShapezSaveEditor from "./projects/gaming/ShapezSaveEditor";
 import Resume from "./Resume";
 import UnitConverter from "./UnitConverter";
 import ResistiveElementSizing from "./ResistiveElementSizing";
@@ -47,6 +48,7 @@ export default function Pages() {
           <Route path="/projects/gaming" element={<Gaming />} />
           <Route path="/projects/gaming/pi-precision" element={<PiPrecision />} />
           <Route path="/projects/gaming/shapez-speedrun" element={<ShapezSpeedrun />} />
+          <Route path="/projects/gaming/shapez-save-editor" element={<ShapezSaveEditor />} />
           <Route path="/projects/calculators" element={<CalculatorsList />} />
           <Route path="/projects/calculators/unit-converter" element={<UnitConverter />} />
           <Route path="/projects/calculators/resistive-element-sizing" element={<ResistiveElementSizing />} />

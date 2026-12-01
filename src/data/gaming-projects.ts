@@ -31,4 +31,13 @@ export const gamingProjects: GamingProject[] = [
       "how to build each shape, and how many machines it takes to keep pace.",
     technologies: ["React", "TypeScript"],
   },
+  {
+    id: "shapez-save-editor",
+    slug: "shapez-save-editor",
+    title: "shapez Save Editor",
+    description:
+      "Edit a shapez save in your browser: level, upgrades, delivered shapes, pinned shapes and map markers. " +
+      "A web rebuild of an old, archived desktop save editor, updated for the game's current save format.",
+    technologies: ["React", "TypeScript", "lz-string"],
+  },
 ];
