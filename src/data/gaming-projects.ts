@@ -40,4 +40,13 @@ export const gamingProjects: GamingProject[] = [
       "A web rebuild of an old, archived desktop save editor, updated for the game's current save format.",
     technologies: ["React", "TypeScript", "lz-string"],
   },
+  {
+    id: "ftl-save-editor",
+    slug: "ftl-save-editor",
+    title: "FTL Save Editor",
+    description:
+      "Change the hull, fuel, missiles, drone parts, scrap and reactor power of an FTL: Faster Than Light run " +
+      "in your browser. A rebuild of an old side project of mine.",
+    technologies: ["React", "TypeScript"],
+  },
 ];
