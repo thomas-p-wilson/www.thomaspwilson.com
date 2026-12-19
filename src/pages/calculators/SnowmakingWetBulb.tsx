@@ -66,6 +66,25 @@ export default function SnowmakingWetBulb() {
     return { wb, quality: snowQuality(wb, thresholds) };
   }, [spotTemp, spotRh, unit, elevationM, thresholds]);
 
+  // Where the spot reading sits on the grid, in fractional row/column units,
+  // so the marker lands between cells rather than snapping to the nearest one.
+  // Readings beyond the chart are pinned to its edge and flagged.
+  const marker = useMemo(() => {
+    const t = parseFloat(spotTemp);
+    const rh = parseFloat(spotRh);
+    if (!spot || Number.isNaN(t) || Number.isNaN(rh)) return null;
+    const rows = ROWS[unit];
+    const step = rows[0] - rows[1];
+    const rowPos = (rows[0] - t) / step;
+    const colPos = (rh - RH_COLUMNS[0]) / (RH_COLUMNS[1] - RH_COLUMNS[0]);
+    const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max);
+    const row = clamp(rowPos, rows.length - 1);
+    const col = clamp(colPos, RH_COLUMNS.length - 1);
+    const r = Math.round(row);
+    const c = Math.round(col);
+    return { r, c, dy: row - r, dx: col - c, offChart: row !== rowPos || col !== colPos };
+  }, [spot, spotTemp, spotRh, unit]);
+
   // °C needs a decimal to be useful at snowmaking resolution; °F reads fine whole.
   const cellDigits = unit === "C" ? 1 : 0;
   const num = (c: number, digits = cellDigits) => {
@@ -173,11 +192,14 @@ export default function SnowmakingWetBulb() {
                         {grid[r].map((wb, c) => (
                           <td
                             key={RH_COLUMNS[c]}
-                            className="px-2 py-1 text-center text-slate-900 rounded"
+                            className={`px-2 py-1 text-center text-slate-900 rounded${marker?.r === r && marker.c === c ? " relative" : ""}`}
                             style={{ backgroundColor: qualityColour(wb, thresholds) }}
                             title={`${dry}°${unit}, ${RH_COLUMNS[c]}% RH → ${fmt(wb, 1)} wet-bulb (${QUALITY_LABEL[snowQuality(wb, thresholds)]})`}
                           >
                             {num(wb)}
+                            {marker?.r === r && marker.c === c && (
+                              <SpotMarker dx={marker.dx} dy={marker.dy} />
+                            )}
                           </td>
                         ))}
                       </tr>
@@ -185,6 +207,13 @@ export default function SnowmakingWetBulb() {
                   </tbody>
                 </table>
               </div>
+              {marker && (
+                <p className="text-sm text-slate-500">
+                  <span className="inline-block align-middle mr-1.5 w-3.5 h-3.5 rounded-full border-2 border-slate-900" />
+                  Your spot-check reading
+                  {marker.offChart && " is beyond the chart's range, so the marker is pinned to the nearest edge"}.
+                </p>
+              )}
             </CardContent>
           </Card>
 
@@ -219,6 +248,27 @@ function LegendSwatch({ colour, label }: { colour: string; label: string }) {
     <span className="inline-flex items-center gap-2">
       <span className="inline-block w-4 h-4 rounded" style={{ backgroundColor: colour }} />
       {label}
+    </span>
+  );
+}
+
+/**
+ * Hollow target drawn over the grid at the spot-check reading, offset by a
+ * fraction of a cell. The centre stays clear so the cell's value is readable.
+ */
+function SpotMarker({ dx, dy }: { dx: number; dy: number }) {
+  const tick = "absolute bg-slate-900";
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute z-10 w-8 h-8 -translate-x-1/2 -translate-y-1/2"
+      style={{ left: `calc(50% + ${dx * 100}%)`, top: `calc(50% + ${dy * 100}%)` }}
+    >
+      <span className="absolute inset-0 rounded-full border-2 border-slate-900 shadow-[0_0_0_1.5px_rgba(255,255,255,0.9),inset_0_0_0_1.5px_rgba(255,255,255,0.9)]" />
+      <span className={`${tick} left-1/2 -top-1.5 w-0.5 h-2 -translate-x-1/2`} />
+      <span className={`${tick} left-1/2 -bottom-1.5 w-0.5 h-2 -translate-x-1/2`} />
+      <span className={`${tick} top-1/2 -left-1.5 h-0.5 w-2 -translate-y-1/2`} />
+      <span className={`${tick} top-1/2 -right-1.5 h-0.5 w-2 -translate-y-1/2`} />
     </span>
   );
 }
