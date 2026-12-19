@@ -12,7 +12,7 @@ import { fuelEquivalence } from "./fuel-equivalence";
 import { energyConversionChain } from "./energy-conversion-chain";
 import type { CalculatorSpec } from "@/lib/calculator";
 
-export type CalculatorGroup = "geometry" | "physics" | "materials" | "energy" | "financial";
+export type CalculatorGroup = "geometry" | "physics" | "materials" | "energy" | "weather" | "financial";
 
 const tag = (group: CalculatorGroup, specs: CalculatorSpec[]) => specs.map((spec) => ({ ...spec, group }));
 
