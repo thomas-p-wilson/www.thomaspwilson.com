@@ -6,12 +6,13 @@ import { projectPath, projects, type Project, type ProjectGroup } from "@/data/p
 // Display order and labels for every group besides "featured" (the Unit
 // Converter, pinned above these). Add a case here when a new calculator
 // group is introduced in src/data/calculator-specs/index.ts.
-const GROUP_ORDER: Exclude<ProjectGroup, "featured">[] = ["geometry", "physics", "materials", "energy", "financial"];
+const GROUP_ORDER: Exclude<ProjectGroup, "featured">[] = ["geometry", "physics", "materials", "energy", "weather", "financial"];
 const GROUP_LABELS: Record<Exclude<ProjectGroup, "featured">, string> = {
   geometry: "Geometry",
   physics: "Physics & Mechanics",
   materials: "Materials & Electrical",
   energy: "Energy",
+  weather: "Weather",
   financial: "Financial",
 };
 

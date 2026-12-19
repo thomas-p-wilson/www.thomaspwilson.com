@@ -77,6 +77,16 @@ const bespokeCalculators: InternalProject[] = [
     slug: "retirement",
     technologies: ["TypeScript", "Recharts"],
   },
+  {
+    kind: "internal",
+    id: "snowmaking-wet-bulb",
+    title: "Snowmaking Wet-Bulb Chart",
+    description: "Wet-bulb temperature by air temperature and humidity, colour-coded for snowmaking, with and without ice-nucleating protein.",
+    category: "calculators",
+    group: "weather",
+    slug: "snowmaking-wet-bulb",
+    technologies: ["TypeScript"],
+  },
 ];
 
 const genericCalculators: InternalProject[] = genericCalculatorSpecs.map((spec) => ({

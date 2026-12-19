@@ -12,6 +12,7 @@ import UnitConverter from "./UnitConverter";
 import ResistiveElementSizing from "./ResistiveElementSizing";
 import Mortgage from "./calculators/Mortgage";
 import Retirement from "./calculators/Retirement";
+import SnowmakingWetBulb from "./calculators/SnowmakingWetBulb";
 import CalculatorPage from "@/components/calculators/CalculatorPage";
 import PhysicalProjectPage from "./projects/PhysicalProjectPage";
 import { genericCalculatorSpecs } from "@/data/calculator-specs";
@@ -54,6 +55,7 @@ export default function Pages() {
           <Route path="/projects/calculators/resistive-element-sizing" element={<ResistiveElementSizing />} />
           <Route path="/projects/calculators/mortgage" element={<Mortgage />} />
           <Route path="/projects/calculators/retirement" element={<Retirement />} />
+          <Route path="/projects/calculators/snowmaking-wet-bulb" element={<SnowmakingWetBulb />} />
           {genericCalculatorSpecs.map((spec) => (
             <Route
               key={spec.slug}
