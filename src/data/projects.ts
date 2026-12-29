@@ -1,9 +1,10 @@
 import { genericCalculatorSpecs, type CalculatorGroup } from "./calculator-specs";
 
 // Calculators are the only project category with its own listing page under
-// this data model — Physical Projects and Gaming live in their own data
-// files (src/data/physical-projects.ts, src/data/gaming-projects.ts) since
-// they aren't calculator-shaped (no fields/formula to run).
+// this data model — Physical Projects, Gaming and Misc live in their own
+// data files (src/data/physical-projects.ts, src/data/gaming-projects.ts,
+// src/data/misc-projects.ts) since they aren't calculator-shaped (no
+// fields/formula to run).
 export type ProjectCategory = "calculators";
 
 // How the calculators listing page groups its cards. "featured" is reserved
@@ -76,16 +77,6 @@ const bespokeCalculators: InternalProject[] = [
     group: "financial",
     slug: "retirement",
     technologies: ["TypeScript", "Recharts"],
-  },
-  {
-    kind: "internal",
-    id: "snowmaking-wet-bulb",
-    title: "Snowmaking Wet-Bulb Chart",
-    description: "Wet-bulb temperature by air temperature and humidity, colour-coded for snowmaking, with and without ice-nucleating protein.",
-    category: "calculators",
-    group: "weather",
-    slug: "snowmaking-wet-bulb",
-    technologies: ["TypeScript"],
   },
 ];
 

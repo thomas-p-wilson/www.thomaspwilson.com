@@ -22,7 +22,7 @@ export default function ShapezSaveEditorPage() {
         <div className="mb-8">
           <Link to="/projects/gaming" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
             <ArrowLeft className="w-4 h-4" />
-            Back to Gaming & Misc Projects
+            Back to Gaming Projects
           </Link>
         </div>
 
