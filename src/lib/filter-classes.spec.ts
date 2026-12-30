@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COLUMNS, FILTER_ROWS, leadingPercent, letsThrough, sizePosition, TIERS } from "./filter-classes";
+import { COLUMNS, FILTER_ROWS, leadingPercent, sizePosition, TIERS } from "./filter-classes";
 import { rowSpans } from "./table-spans";
 
 const runs = (values: (string | undefined)[]) => values.filter((v, i) => v !== undefined && rowSpans(values)[i] > 0);
@@ -37,26 +37,6 @@ describe("filter class table", () => {
   it("matches ISO 29461 T10–T13 to the EN 1822 thresholds", () => {
     for (const row of FILTER_ROWS.filter((r) => r.cells.iso29461?.label.match(/^T1[0-3]$/))) {
       expect(leadingPercent(row.cells.iso29461)).toBe(leadingPercent(row.cells.en1822));
-    }
-  });
-});
-
-describe("letsThrough", () => {
-  it("counts the nines as one particle in N", () => {
-    expect(letsThrough({ min: 99.95 })).toBe("1 in 2,000");
-    expect(letsThrough({ min: 99.995 })).toBe("1 in 20,000");
-    expect(letsThrough({ min: 99.99995 })).toBe("1 in 2 million");
-    expect(letsThrough({ min: 99.999995 })).toBe("1 in 20 million");
-  });
-
-  it("uses a count per hundred for low efficiencies and ranges", () => {
-    expect(letsThrough({ min: 85 })).toBe("Up to 15 in 100");
-    expect(letsThrough({ min: 50, max: 65 })).toBe("35–50 in 100");
-  });
-
-  it("is given for every row graded on a size band", () => {
-    for (const row of FILTER_ROWS) {
-      expect(row.efficiency === undefined, row.cells.en779?.label ?? row.cells.iso29463?.label).toBe(row.size.kind === "dust");
     }
   });
 });

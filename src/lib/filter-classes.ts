@@ -13,48 +13,21 @@ export interface Cell {
   detail?: string;
 }
 
-/**
- * The particle sizes a row's grade is measured over. Coarse grades weigh the
- * test dust caught, which the biggest particles dominate. Fine grades average
- * efficiency over an ISO 16890 size band. EPA, HEPA and ULPA grades are the
- * efficiency at the most penetrating particle size (MPPS), the worst case,
- * so they hold at every size.
- */
-export type SizeBand =
-  | { kind: "dust" }
-  | { kind: "band"; from: number; to: number; label: string }
-  | { kind: "mpps" };
-
 export interface FilterRow {
   tier: Tier;
   cells: Partial<Record<ColumnKey, Cell>>;
-  size: SizeBand;
-  /** Efficiency (%) over `size`, used for the "lets through" column. Absent for grades by weight. */
-  efficiency?: { min: number; max?: number };
   use: string;
 }
 
-/** The logarithmic size axis shared by the size bars and the particle key, in µm. */
+/** The logarithmic size axis used by the particle key, in µm. */
 export const SIZE_AXIS = { min: 0.01, max: 100, ticks: [0.01, 0.1, 1, 10, 100] };
 /** Where the most penetrating particle size usually falls for fibrous filter media. */
 export const MPPS_RANGE = { from: 0.1, to: 0.3 };
-/** What the dust-weight grades are dominated by. */
-export const DUST_RANGE = { from: 10, to: 100 };
 
 /** Position of a size on SIZE_AXIS, from 0 (smallest) to 1 (largest), clamped. */
 export function sizePosition(um: number): number {
   const t = Math.log10(um / SIZE_AXIS.min) / Math.log10(SIZE_AXIS.max / SIZE_AXIS.min);
   return Math.min(Math.max(t, 0), 1);
-}
-
-export function sizeBandKey(size: SizeBand): string {
-  return size.kind === "band" ? `${size.from}-${size.to}` : size.kind;
-}
-
-export function sizeBandText(size: SizeBand): string {
-  if (size.kind === "dust") return "Coarse test dust, by weight";
-  if (size.kind === "mpps") return `Every size; worst at ${MPPS_RANGE.from}–${MPPS_RANGE.to} µm`;
-  return size.label;
 }
 
 /** Common airborne particles and their rough size ranges in µm, for the key under the table. */
@@ -67,28 +40,6 @@ export const PARTICLES: { label: string; from: number; to: number }[] = [
   { label: "Pollen", from: 10, to: 100 },
   { label: "Human hair (width)", from: 50, to: 100 },
 ];
-
-function oneIn(penetration: number): string {
-  const n = Math.round(100 / penetration);
-  if (n >= 1_000_000) return `1 in ${n / 1_000_000} million`;
-  return `1 in ${n.toLocaleString("en-US")}`;
-}
-
-function perHundred(penetration: number): string {
-  return `${Math.round(penetration * 10) / 10}`;
-}
-
-/**
- * How many particles get through, from efficiency (%) bounds: "1 in 2,000"
- * for high efficiencies, "20–35 in 100" or "Up to 50 in 100" for lower ones.
- */
-export function letsThrough(efficiency: { min: number; max?: number }): string {
-  const worst = 100 - efficiency.min;
-  if (efficiency.max === undefined) {
-    return worst >= 10 ? `Up to ${perHundred(worst)} in 100` : oneIn(worst);
-  }
-  return `${perHundred(100 - efficiency.max)}–${perHundred(worst)} in 100`;
-}
 
 export interface Column {
   key: ColumnKey;
@@ -169,10 +120,6 @@ const epaUse = "Final filters in hospitals, pharma, food and electronics plants,
 const hepaUse = "Operating theatres, isolation rooms, aseptic pharmaceutical areas, cleanrooms and nuclear containment";
 const ulpaUse = "The cleanest cleanrooms, such as semiconductor fabs";
 
-const DUST: SizeBand = { kind: "dust" };
-const EPM10: SizeBand = { kind: "band", from: 0.3, to: 10, label: "0.3–10 µm (ePM10)" };
-const EPM1: SizeBand = { kind: "band", from: 0.3, to: 1, label: "0.3–1 µm (ePM1)" };
-
 const isoCoarse: Cell = { label: "ISO Coarse", detail: "Rated by arrestance" };
 const tCoarse: Cell = { label: "T1–T4", detail: "By arrestance, 20% to ≥85%" };
 
@@ -181,8 +128,6 @@ const mpps = (overall: string, local?: string) => (local ? `≥${overall}% · lo
 const hepaRow = (tier: Tier, en1822: Cell, iso29463: Cell, extra: Partial<Record<ColumnKey, Cell>>, use: string): FilterRow => ({
   tier,
   cells: { en1822, iso29463, ...extra },
-  size: { kind: "mpps" },
-  efficiency: { min: leadingPercent(iso29463) ?? 0 },
   use,
 });
 
@@ -200,10 +145,10 @@ const T12: Cell = { label: "T12", detail: "MPPS ≥99.5%" };
 const T13: Cell = { label: "T13", detail: "MPPS ≥99.95%" };
 
 export const FILTER_ROWS: FilterRow[] = [
-  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G1", detail: "Arrestance 50–65%" }, merv: { label: "MERV 1–2" }, iso29461: tCoarse }, size: DUST, use: coarseUse },
-  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G2", detail: "Arrestance 65–80%" }, merv: { label: "MERV 3–4" }, iso29461: tCoarse }, size: DUST, use: coarseUse },
-  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G3", detail: "Arrestance 80–90%" }, merv: { label: "MERV 5–6" }, iso29461: tCoarse }, size: DUST, use: coarseUse },
-  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G4", detail: "Arrestance ≥90%" }, merv: { label: "MERV 7–8" }, iso29461: tCoarse }, size: DUST, use: coarseUse },
+  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G1", detail: "Arrestance 50–65%" }, merv: { label: "MERV 1–2" }, iso29461: tCoarse }, use: coarseUse },
+  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G2", detail: "Arrestance 65–80%" }, merv: { label: "MERV 3–4" }, iso29461: tCoarse }, use: coarseUse },
+  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G3", detail: "Arrestance 80–90%" }, merv: { label: "MERV 5–6" }, iso29461: tCoarse }, use: coarseUse },
+  { tier: "coarse", cells: { iso16890: isoCoarse, en779: { label: "G4", detail: "Arrestance ≥90%" }, merv: { label: "MERV 7–8" }, iso29461: tCoarse }, use: coarseUse },
   {
     tier: "fine",
     cells: {
@@ -212,8 +157,6 @@ export const FILTER_ROWS: FilterRow[] = [
       merv: { label: "MERV 9–10" },
       iso29461: { label: "T5", detail: "ePM10 ≥50%" },
     },
-    size: EPM10,
-    efficiency: { min: 50 },
     use: mediumUse,
   },
   {
@@ -224,8 +167,6 @@ export const FILTER_ROWS: FilterRow[] = [
       merv: { label: "MERV 11–12" },
       iso29461: { label: "T6", detail: "ePM2.5 min ≥50%" },
     },
-    size: EPM10,
-    efficiency: { min: 60, max: 80 },
     use: mediumUse,
   },
   {
@@ -236,8 +177,6 @@ export const FILTER_ROWS: FilterRow[] = [
       merv: { label: "MERV 13" },
       iso29461: { label: "T7", detail: "ePM1 min ≥50%" },
     },
-    size: EPM1,
-    efficiency: { min: 50, max: 65 },
     use: fineUse,
   },
   {
@@ -248,8 +187,6 @@ export const FILTER_ROWS: FilterRow[] = [
       merv: { label: "MERV 14" },
       iso29461: { label: "T8", detail: "ePM1 min ≥70%" },
     },
-    size: EPM1,
-    efficiency: { min: 65, max: 80 },
     use: fineUse,
   },
   {
@@ -260,8 +197,6 @@ export const FILTER_ROWS: FilterRow[] = [
       merv: { label: "MERV 15" },
       iso29461: { label: "T9", detail: "ePM1 min ≥85%" },
     },
-    size: EPM1,
-    efficiency: { min: 80 },
     use: fineUse,
   },
   hepaRow("epa", E10, { label: "ISO 05 E", detail: mpps("85") }, { merv: { label: "MERV 16" }, iso29461: T10 }, epaUse),

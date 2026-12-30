@@ -4,19 +4,16 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  COLUMNS, DUST_RANGE, FILTER_ROWS, letsThrough, MPPS_RANGE, PARTICLES, SIZE_AXIS, sizeBandKey, sizeBandText, sizePosition,
-  TIERS, type ColumnKey, type SizeBand, type Tier,
+  COLUMNS, FILTER_ROWS, MPPS_RANGE, PARTICLES, SIZE_AXIS, sizePosition, TIERS, type ColumnKey, type Tier,
 } from "@/lib/filter-classes";
 import { rowSpans } from "@/lib/table-spans";
 
-type SpanKey = ColumnKey | "tier" | "size" | "through" | "use";
+type SpanKey = ColumnKey | "tier" | "use";
 
-const SPAN_KEYS: SpanKey[] = ["tier", "size", "through", ...COLUMNS.map((c) => c.key), "use"];
+const SPAN_KEYS: SpanKey[] = ["tier", ...COLUMNS.map((c) => c.key), "use"];
 
 const spanValue = (row: (typeof FILTER_ROWS)[number], key: SpanKey): string | undefined => {
   if (key === "tier") return row.tier;
-  if (key === "size") return sizeBandKey(row.size);
-  if (key === "through") return row.efficiency && letsThrough(row.efficiency);
   if (key === "use") return row.use;
   return row.cells[key]?.label;
 };
@@ -78,18 +75,9 @@ export default function AirFilterClasses() {
                       <th className="sticky top-0 left-0 z-30 bg-slate-100 px-3 py-2 text-left font-semibold text-slate-700 border-b border-slate-300">
                         Tier
                       </th>
-                      <th className={HEAD}>
-                        Size graded
-                        <div className="text-xs font-normal text-slate-500 mb-1">Particle diameter, µm</div>
-                        <SizeAxisLabels />
-                      </th>
-                      <th className={HEAD}>
-                        Lets through
-                        <div className="text-xs font-normal text-slate-500">Of particles that size</div>
-                      </th>
                       {COLUMNS.map((col) => (
-                        <th key={col.key} className={`${HEAD} whitespace-nowrap`}>
-                          {col.title}
+                        <th key={col.key} className={HEAD}>
+                          <div className="whitespace-nowrap">{col.title}</div>
                           <div className="text-xs font-normal text-slate-500">{col.subtitle}</div>
                         </th>
                       ))}
@@ -109,21 +97,6 @@ export default function AirFilterClasses() {
                           >
                             {TIERS[row.tier].label}
                           </th>
-                        )}
-                        {spans.size[r] > 0 && (
-                          <td rowSpan={spans.size[r]} className={cellClass("size", r, row.tier)}>
-                            <SizeBar size={row.size} />
-                            <div className="text-xs text-slate-600 mt-1 whitespace-nowrap">{sizeBandText(row.size)}</div>
-                          </td>
-                        )}
-                        {spans.through[r] > 0 && (
-                          <td rowSpan={spans.through[r]} className={`${cellClass("through", r, row.tier, !row.efficiency)} whitespace-nowrap`}>
-                            {row.efficiency ? (
-                              <span className="font-semibold text-slate-900">{letsThrough(row.efficiency)}</span>
-                            ) : (
-                              <span className="text-xs text-slate-500">Graded by weight</span>
-                            )}
-                          </td>
                         )}
                         {COLUMNS.map((col) => {
                           if (spans[col.key][r] === 0) return null;
@@ -209,54 +182,9 @@ export default function AirFilterClasses() {
   );
 }
 
-const BAR_WIDTH = 150;
-const x = (um: number) => sizePosition(um) * BAR_WIDTH;
-
-/** Tick labels for the size axis, lined up with the bars in the column below. */
-function SizeAxisLabels() {
-  return (
-    <div className="relative h-4 text-[10px] font-normal text-slate-500" style={{ width: BAR_WIDTH }}>
-      {SIZE_AXIS.ticks.map((t, i) => (
-        <span
-          key={t}
-          className="absolute top-0"
-          style={{
-            left: x(t),
-            transform: i === 0 ? "none" : i === SIZE_AXIS.ticks.length - 1 ? "translateX(-100%)" : "translateX(-50%)",
-          }}
-        >
-          {t}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/** The part of the log size axis a row's grade covers. */
-function SizeBar({ size }: { size: SizeBand }) {
-  return (
-    <svg width={BAR_WIDTH} height={14} role="img" aria-label={sizeBandText(size)} className="block">
-      <rect x={0} y={4} width={BAR_WIDTH} height={6} rx={3} className="fill-slate-200" />
-      {size.kind === "band" && <rect x={x(size.from)} y={2} width={x(size.to) - x(size.from)} height={10} rx={2} className="fill-blue-600" />}
-      {size.kind === "dust" && (
-        <rect x={x(DUST_RANGE.from)} y={2} width={x(DUST_RANGE.to) - x(DUST_RANGE.from)} height={10} rx={2} className="fill-amber-600" />
-      )}
-      {size.kind === "mpps" && (
-        <>
-          <rect x={0} y={2} width={BAR_WIDTH} height={10} rx={2} className="fill-indigo-400" />
-          <rect x={x(MPPS_RANGE.from)} y={0} width={x(MPPS_RANGE.to) - x(MPPS_RANGE.from)} height={14} className="fill-indigo-900" />
-        </>
-      )}
-      {SIZE_AXIS.ticks.slice(1, -1).map((t) => (
-        <line key={t} x1={x(t)} x2={x(t)} y1={0} y2={14} className="stroke-white" strokeWidth={1} />
-      ))}
-    </svg>
-  );
-}
-
 const pct = (um: number) => `${sizePosition(um) * 100}%`;
 
-/** Familiar particles on the same log size axis as the table's size column. */
+/** Familiar particles on a log size axis. */
 function ParticleKey() {
   const markers = [
     { um: 1, label: "PM1" },
