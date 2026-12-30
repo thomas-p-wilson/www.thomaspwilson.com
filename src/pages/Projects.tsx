@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Calculator, Gamepad2, Github, Shapes, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calculator, Gamepad2, Shapes, Wrench } from "lucide-react";
+import { Github } from "@/components/icons/brand-icons";
 import { Link } from "react-router-dom";
 import { contact } from "@/data/contact";
 
@@ -48,7 +49,7 @@ const categories = [
 
 export default function Projects() {
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white">
+    <div className="bg-linear-to-b from-slate-50 to-white">
       <div className="max-w-5xl mx-auto px-6 py-12">
         <div className="mb-8">
           <Link to="/" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
@@ -60,7 +61,7 @@ export default function Projects() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-center mb-16">
           <h1 className="text-5xl md:text-6xl font-light text-slate-900 mb-6">
             Project
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}Collection
             </span>
           </h1>
@@ -74,7 +75,7 @@ export default function Projects() {
             const card = (
               <div className="p-8 rounded-2xl border border-slate-200 bg-white hover:shadow-lg hover:border-blue-200 transition-all duration-300 h-full flex flex-col">
                 <div className="flex items-start justify-between mb-6">
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-r from-blue-500 to-indigo-500">
+                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-linear-to-r from-blue-500 to-indigo-500">
                     <category.icon className="w-7 h-7 text-white" />
                   </div>
                   <ArrowUpRight className="w-5 h-5 text-slate-400" />

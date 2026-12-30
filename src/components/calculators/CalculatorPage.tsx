@@ -15,7 +15,7 @@ export default function CalculatorPage({ spec }: { spec: CalculatorSpec }) {
   const hasHelp = !!spec.helpIntro || spec.sections.some((s) => s.help || s.fields.some((f) => f.help));
 
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white py-12">
+    <div className="bg-linear-to-b from-slate-50 to-white py-12">
       <div className={`mx-auto px-6 ${hasHelp ? "max-w-7xl" : "max-w-4xl"}`}>
         <div className="mb-8">
           <Link to="/projects/calculators" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">

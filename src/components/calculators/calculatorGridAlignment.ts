@@ -15,7 +15,7 @@ import type { CSSProperties } from "react";
  * always safe even in the non-grid contexts (standalone page, nested subCalculator) that reuse
  * these same components.
  */
-export const GRID_PLACEMENT_CLASS = "lg:[grid-row:var(--gr)] lg:[grid-column:var(--gc)]";
+export const GRID_PLACEMENT_CLASS = "lg:row-(--gr) lg:col-(--gc)";
 
 export type GridVars = CSSProperties & Record<`--${string}`, string | number>;
 

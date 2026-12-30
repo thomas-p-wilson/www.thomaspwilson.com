@@ -26,7 +26,7 @@ interface SimpleProjectListPageProps {
 
 export default function SimpleProjectListPage({ title, titleAccent, description, icon: Icon, items, emptyMessage, basePath }: SimpleProjectListPageProps) {
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white">
+    <div className="bg-linear-to-b from-slate-50 to-white">
       <div className="max-w-6xl mx-auto px-6 py-12">
         <div className="mb-8">
           <Link to="/projects" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
@@ -38,7 +38,7 @@ export default function SimpleProjectListPage({ title, titleAccent, description,
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-center mb-16">
           <h1 className="text-5xl md:text-6xl font-light text-slate-900 mb-6">
             {title}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}{titleAccent}
             </span>
           </h1>
@@ -62,13 +62,13 @@ export default function SimpleProjectListPage({ title, titleAccent, description,
                 // biome-ignore lint/correctness/useJsxKeyInIterable: key is applied to the wrapping motion.a/motion.div returned below
                 <div className="p-6 rounded-2xl border border-blue-200 bg-blue-50/50 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
                   <div className="flex items-start justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-r from-blue-500 to-indigo-500">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-linear-to-r from-blue-500 to-indigo-500">
                       <Icon className="w-6 h-6 text-white" />
                     </div>
                     {item.url && <ExternalLink className="w-5 h-5 text-slate-400" />}
                   </div>
                   <h3 className="text-xl font-semibold text-slate-900 mb-2">{item.title}</h3>
-                  <p className="text-slate-600 mb-4 flex-grow">{item.description}</p>
+                  <p className="text-slate-600 mb-4 grow">{item.description}</p>
                   {item.technologies && item.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-2 mt-auto">
                       {item.technologies.map((tech) => (

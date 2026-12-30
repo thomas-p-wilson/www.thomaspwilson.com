@@ -42,7 +42,7 @@ export default function Retirement() {
   const rate = savingsRatePercent(parseFloat(net), parseFloat(expenses));
 
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white py-12">
+    <div className="bg-linear-to-b from-slate-50 to-white py-12">
       <div className="max-w-4xl mx-auto px-6">
         <div className="mb-8">
           <Link to="/projects/calculators" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
@@ -132,7 +132,7 @@ export default function Retirement() {
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="year" label={{ value: "Years from now", position: "insideBottom", offset: -5 }} />
                       <YAxis tickFormatter={(v: number) => `$${Math.round(v / 1000)}k`} />
-                      <Tooltip formatter={(value: number) => `$${value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`} />
+                      <Tooltip formatter={(value) => `$${Number(value).toLocaleString(undefined, { maximumFractionDigits: 0 })}`} />
                       <Legend />
                       <Line type="monotone" dataKey="unspent" name="Pure Savings" stroke="#64748b" dot={false} />
                       <Line type="monotone" dataKey="retirement" name="Retirement Balance" stroke="#2563eb" dot={false} />

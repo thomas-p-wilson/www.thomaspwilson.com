@@ -8,7 +8,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 relative overflow-hidden">
+    <section className="min-h-screen flex items-center justify-center bg-linear-to-br from-slate-50 via-blue-50 to-indigo-50 relative overflow-hidden">
       <div
         className="absolute inset-0"
         style={{
@@ -34,19 +34,19 @@ export default function HeroSection() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-6 mb-12">
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-slate-200">
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-xs rounded-full border border-slate-200">
               <Code className="w-4 h-4 text-blue-600" />
               <span className="text-slate-700 font-medium">Development</span>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-slate-200">
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-xs rounded-full border border-slate-200">
               <Server className="w-4 h-4 text-indigo-600" />
               <span className="text-slate-700 font-medium">DevOps</span>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-slate-200">
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-xs rounded-full border border-slate-200">
               <Shield className="w-4 h-4 text-purple-600" />
               <span className="text-slate-700 font-medium">Security</span>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-sm rounded-full border border-slate-200">
+            <div className="flex items-center gap-2 px-4 py-2 bg-white/60 backdrop-blur-xs rounded-full border border-slate-200">
               <Users className="w-4 h-4 text-emerald-600" />
               <span className="text-slate-700 font-medium">Consulting</span>
             </div>
