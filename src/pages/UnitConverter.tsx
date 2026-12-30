@@ -5,7 +5,7 @@ import UnitConverterComponent from "../components/calculators/UnitConverter";
 
 export default function UnitConverter() {
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white py-12">
+    <div className="bg-linear-to-b from-slate-50 to-white py-12">
       <div className="max-w-4xl mx-auto px-6">
         <div className="mb-8">
           <Link
@@ -25,7 +25,7 @@ export default function UnitConverter() {
         >
           <h1 className="text-5xl md:text-6xl font-light text-slate-900 mb-6">
             Unit Conversion
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}Tool
             </span>
           </h1>

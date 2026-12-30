@@ -40,7 +40,7 @@ const yearsOfExperience = new Date().getFullYear() - earliestStartYear;
 
 export default function Resume() {
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white">
+    <div className="bg-linear-to-b from-slate-50 to-white">
       <div className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-8">
           <Link
@@ -60,7 +60,7 @@ export default function Resume() {
         >
           <h1 className="text-5xl md:text-6xl font-light text-slate-900 mb-6">
             Professional
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}Experience
             </span>
           </h1>
@@ -70,7 +70,7 @@ export default function Resume() {
         </motion.div>
 
         <div className="relative">
-          <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 hidden md:block"></div>
+          <div className="absolute left-8 top-0 bottom-0 w-px bg-linear-to-b from-blue-500 via-indigo-500 to-purple-500 hidden md:block"></div>
 
           <div className="space-y-8">
             {positions.map((position, index) => (
@@ -81,7 +81,7 @@ export default function Resume() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="relative"
               >
-                <div className="absolute left-6 w-4 h-4 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                <div className="absolute left-6 w-4 h-4 bg-linear-to-r from-blue-500 to-indigo-500 rounded-full border-4 border-white shadow-lg hidden md:block"></div>
 
                 <div className="md:ml-16 bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all duration-300">
                   <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
@@ -131,7 +131,7 @@ export default function Resume() {
                       <ul className="space-y-3">
                         {position.accomplishments.map((accomplishment, idx) => (
                           <li key={idx} className="flex items-start gap-3">
-                            <ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                            <ChevronRight className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
                             <span className="text-slate-600">{accomplishment}</span>
                           </li>
                         ))}
@@ -161,7 +161,7 @@ export default function Resume() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-16 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-100"
+          className="mt-16 bg-linear-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-100"
         >
           <div className="text-center">
             <h3 className="text-2xl font-bold text-slate-900 mb-4">Career Summary</h3>

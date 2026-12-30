@@ -90,7 +90,7 @@ export default function JobTitle() {
           onPointerLeave={hoverClose}
           onClick={pin}
         >
-          <p className="text-base md:text-lg text-slate-500 font-light mb-3 min-h-[1.75rem]">{eyebrow}</p>
+          <p className="text-base md:text-lg text-slate-500 font-light mb-3 min-h-7">{eyebrow}</p>
           <h1 className="text-6xl md:text-7xl font-light text-slate-900 tracking-tight">
             Senior Software
             <span className="block">
@@ -101,7 +101,7 @@ export default function JobTitle() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.35 }}
-                  className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium"
+                  className="inline-block text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium"
                 >
                   {title}
                 </motion.span>
@@ -115,7 +115,7 @@ export default function JobTitle() {
                   if (open && pinned.current) setOpenState(false);
                   else pin();
                 }}
-                className="align-super text-3xl md:text-4xl text-indigo-500 hover:text-indigo-700 ml-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                className="align-super text-3xl md:text-4xl text-indigo-500 hover:text-indigo-700 ml-1 rounded focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-400"
               >
                 *
               </button>
@@ -151,7 +151,7 @@ export default function JobTitle() {
                   type="button"
                   onClick={() => setPicked(j.id === detected?.jurisdiction.id ? null : j)}
                   className={cn(
-                    "w-full text-left px-3 py-2 text-sm hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50",
+                    "w-full text-left px-3 py-2 text-sm hover:bg-slate-50 focus:outline-hidden focus-visible:bg-slate-50",
                     isActive && "bg-indigo-50 hover:bg-indigo-50",
                   )}
                   aria-pressed={isActive}

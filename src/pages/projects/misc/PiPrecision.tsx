@@ -18,7 +18,7 @@ function ExplorerLoadingFallback() {
 
 export default function PiPrecision() {
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white">
+    <div className="bg-linear-to-b from-slate-50 to-white">
       <div className="max-w-5xl mx-auto px-6 py-12">
         <div className="mb-8">
           <Link to="/projects/misc" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
@@ -35,7 +35,7 @@ export default function PiPrecision() {
         >
           <h1 className="text-4xl md:text-5xl font-light text-slate-900 mb-4">
             How Much
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}Pi{" "}
             </span>
             Do You Need?

@@ -19,7 +19,7 @@ export default function AboutSection() {
           >
             <h2 className="text-4xl md:text-5xl font-light text-slate-900 mb-8 leading-tight">
               Crafting solutions for
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+              <span className="block text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
                 complex challenges
               </span>
             </h2>

@@ -1,6 +1,7 @@
 import { type ChangeEvent, type FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
+import { Mail, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin } from "@/components/icons/brand-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -53,7 +54,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-slate-50 to-slate-100">
+    <section className="py-24 bg-linear-to-b from-slate-50 to-slate-100">
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -64,7 +65,7 @@ export default function ContactSection() {
         >
           <h2 className="text-4xl md:text-5xl font-light text-slate-900 mb-6">
             Let's
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}Connect
             </span>
           </h2>
@@ -89,7 +90,7 @@ export default function ContactSection() {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${colorMap[method.color]} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <div className={`w-12 h-12 rounded-xl bg-linear-to-r ${colorMap[method.color]} flex items-center justify-center group-hover:scale-110 transition-transform`}>
                     <method.icon className="w-6 h-6 text-white" />
                   </div>
                   <div>

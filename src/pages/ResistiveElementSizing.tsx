@@ -9,7 +9,7 @@ export default function ResistiveElementSizing() {
   const [activeField, setActiveField] = useState<string | null>(null);
 
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white py-12">
+    <div className="bg-linear-to-b from-slate-50 to-white py-12">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-8">
           <Link
@@ -29,7 +29,7 @@ export default function ResistiveElementSizing() {
         >
           <h1 className="text-5xl md:text-6xl font-light text-slate-900 mb-6">
             Resistive Element
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}Sizing
             </span>
           </h1>

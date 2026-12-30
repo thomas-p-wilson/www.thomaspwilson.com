@@ -10,13 +10,13 @@ const ProjectCard = ({ project }: { project: PhysicalProject }) => {
   const card = (
     <div className="p-6 rounded-2xl border border-blue-200 bg-blue-50/50 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
       <div className="flex items-start justify-between mb-4">
-        <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-r from-blue-500 to-indigo-500">
+        <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-linear-to-r from-blue-500 to-indigo-500">
           <Wrench className="w-6 h-6 text-white" />
         </div>
         {project.url && <ExternalLink className="w-5 h-5 text-slate-400" />}
       </div>
       <h3 className="text-xl font-semibold text-slate-900 mb-2">{project.title}</h3>
-      <p className="text-slate-600 mb-4 flex-grow">{project.description}</p>
+      <p className="text-slate-600 mb-4 grow">{project.description}</p>
       {project.technologies && project.technologies.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-auto">
           {project.technologies.map((tech) => (
@@ -45,7 +45,7 @@ export default function Physical() {
     .filter((section) => section.items.length > 0);
 
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white">
+    <div className="bg-linear-to-b from-slate-50 to-white">
       <div className="max-w-6xl mx-auto px-6 py-12">
         <div className="mb-8">
           <Link to="/projects" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
@@ -62,7 +62,7 @@ export default function Physical() {
         >
           <h1 className="text-5xl md:text-6xl font-light text-slate-900 mb-6">
             Physical
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 font-medium">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-indigo-600 font-medium">
               {" "}Projects
             </span>
           </h1>

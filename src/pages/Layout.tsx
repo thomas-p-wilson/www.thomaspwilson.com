@@ -26,7 +26,7 @@ export default function Layout({ children }: LayoutProps) {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex justify-between items-center py-4">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-linear-to-r from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">TW</span>
               </div>
               <span className="font-semibold text-slate-900 text-lg">Thomas Wilson</span>
@@ -89,7 +89,7 @@ export default function Layout({ children }: LayoutProps) {
         <div className="max-w-6xl mx-auto px-6 py-12">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center gap-2 mb-4 md:mb-0">
-              <div className="w-6 h-6 bg-gradient-to-r from-blue-500 to-indigo-500 rounded flex items-center justify-center">
+              <div className="w-6 h-6 bg-linear-to-r from-blue-500 to-indigo-500 rounded flex items-center justify-center">
                 <span className="text-white font-bold text-xs">TW</span>
               </div>
               <span className="text-slate-600 font-medium">Thomas Wilson</span>

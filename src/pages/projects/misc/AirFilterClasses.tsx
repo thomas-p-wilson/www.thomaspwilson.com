@@ -41,7 +41,7 @@ export default function AirFilterClasses() {
     `px-3 py-2 align-middle border-b border-slate-200 ${blank ? "bg-white" : covers(key, r) ? TIERS[tier].active : TIERS[tier].cell}`;
 
   return (
-    <div className="bg-gradient-to-b from-slate-50 to-white py-12">
+    <div className="bg-linear-to-b from-slate-50 to-white py-12">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-8">
           <Link to="/projects/misc" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">

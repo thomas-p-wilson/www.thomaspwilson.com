@@ -224,7 +224,7 @@ export default function FtlSaveEditor() {
     <div className="space-y-6">
       {fileInput}
       {/* top-[69px] sits just under the site's sticky nav (Layout.tsx: py-4 row + border). */}
-      <div className="sticky top-[69px] z-10 -mx-2 px-2 py-3 bg-white/90 backdrop-blur border-b border-slate-200">
+      <div className="sticky top-[69px] z-10 -mx-2 px-2 py-3 bg-white/90 backdrop-blur-sm border-b border-slate-200">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div className="min-w-0 flex-1 basis-60">
             <p className="text-sm text-slate-900 truncate" title={save.shipName}>
