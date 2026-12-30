@@ -5,9 +5,9 @@ import { gamingProjects } from "@/data/gaming-projects";
 export default function Gaming() {
   return (
     <SimpleProjectListPage
-      title="Gaming & Misc"
+      title="Gaming"
       titleAccent="Projects"
-      description="Games worth tinkering with, plus interactive odds and ends that didn't fit anywhere else."
+      description="Save editors, speedrun tools and other companions for games worth tinkering with."
       icon={Gamepad2}
       items={gamingProjects}
       emptyMessage="Nothing published here yet — check back soon."

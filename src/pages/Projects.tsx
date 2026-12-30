@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Calculator, Gamepad2, Github, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calculator, Gamepad2, Github, Shapes, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import { contact } from "@/data/contact";
 
@@ -31,10 +31,17 @@ const categories = [
     external: false,
   },
   {
-    title: "Gaming & Misc",
-    description: "Games worth tinkering with, plus interactive odds and ends that didn't fit anywhere else.",
+    title: "Gaming",
+    description: "Save editors, speedrun tools and other companions for games worth tinkering with.",
     icon: Gamepad2,
     href: "/projects/gaming",
+    external: false,
+  },
+  {
+    title: "Misc",
+    description: "Interactive odds and ends, charts and references that didn't fit anywhere else.",
+    icon: Shapes,
+    href: "/projects/misc",
     external: false,
   },
 ];
@@ -58,7 +65,7 @@ export default function Projects() {
             </span>
           </h1>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Calculators, hardware builds, code, and games — organized by kind.
+            Calculators, hardware builds, code, games and odds and ends — organized by kind.
           </p>
         </motion.div>
 

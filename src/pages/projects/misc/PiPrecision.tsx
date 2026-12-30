@@ -21,9 +21,9 @@ export default function PiPrecision() {
     <div className="bg-gradient-to-b from-slate-50 to-white">
       <div className="max-w-5xl mx-auto px-6 py-12">
         <div className="mb-8">
-          <Link to="/projects/gaming" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
+          <Link to="/projects/misc" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors mb-6">
             <ArrowLeft className="w-4 h-4" />
-            Back to Gaming & Misc Projects
+            Back to Misc Projects
           </Link>
         </div>
 

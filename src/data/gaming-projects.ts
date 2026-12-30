@@ -14,15 +14,6 @@ export interface GamingProject {
 // never ported forward into this rewrite.
 export const gamingProjects: GamingProject[] = [
   {
-    id: "pi-precision",
-    slug: "pi-precision",
-    title: "How Much Pi Do You Need?",
-    description:
-      "Truncate pi to as few or as many digits as you like and watch the resulting position error ripple across " +
-      "the solar system — from Mercury out to the edge of the observable universe.",
-    technologies: ["React", "TypeScript", "decimal.js"],
-  },
-  {
     id: "shapez-speedrun",
     slug: "shapez-speedrun",
     title: "shapez: Level 12 in 30 Minutes",
